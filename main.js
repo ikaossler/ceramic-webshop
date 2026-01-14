@@ -9,9 +9,9 @@ Varje produkt är ett objekt med egenskaper:
   - image 
 2.Skapa totalt 10 produkter i arrayen.
 3. Alla produkter ska fördelas i tre olika kategorier
-- Vanilj
--Choklad
--Frukt
+- Healing
+-Energy
+-Protection
 4. 
 */
 
@@ -19,87 +19,87 @@ const productContainer = document.querySelector('#product-list');
 
 const products = [
     {
-    name: 'Chocolate Glaze',
-    price: 12,
-    rating: 4,
-    category: 'chocolate',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg'
+    name: 'Amethyst',
+    price: 150,
+    rating: 5,
+    category: 'healing',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg'
   },
     {
-    name: 'Chocolate filled',
-    price: 20,
-    rating: 5,
-    category: 'chocolate',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
-  },
-      {
-    name: 'Dark chocolate and hazelnut',
-    price: 25,
-    rating: 5,
-    category: 'chocolate',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
-  },
-      {
-    name: 'Apple and cinnamon',
-    price: 12,
-    rating: 3,
-    category: 'fruit',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
-  },
-      {
-    name: 'Strawberry',
-    price: 15,
+    name: 'Rose Quertz',
+    price: 110,
     rating: 4,
-    category: 'fruit',
-   img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
+    category: 'healing',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
   },
       {
-    name: 'Blueberry',
-    price: 15,
-    rating: 4,
-    category: 'fruit',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
-  },
-      {
-    name: 'Raspberry',
-    price: 15,
+    name: 'Aventurine',
+    price: 100,
     rating: 3,
-    category: 'fruit',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
+    category: 'healing',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
   },
       {
-    name: 'Salted caramel and almond',
-    price: 20,
+    name: 'Smoky Quartz',
+    price: 130,
+    rating: 4,
+    category: 'protection',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
+  },
+      {
+    name: 'Obsidian',
+    price: 110,
+    rating: 4,
+    category: 'protection',
+   img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
+  },
+      {
+    name: 'Red Jasper',
+    price: 140,
     rating: 5,
-    category: 'chocolate',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
+    category: 'protection',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
+  },
+      {
+    name: 'Citrine',
+    price: 160,
+    rating: 5,
+    category: 'energy',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
+  },
+      {
+    name: 'Carnelian',
+    price: 140,
+    rating: 4,
+    category: 'energy',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
   },
 
        {
-    name: 'Vanilla filled',
-    price: 20,
-    rating: 4,
-    category: 'vanilla',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
+    name: 'Sodalite',
+    price: 120,
+    rating: 3,
+    category: 'energy',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
   },
 
        {
-    name: 'Vanilla glaze',
-    price: 15,
+    name: 'Apatite',
+    price: 130,
     rating: 3,
-    category: 'vanilla',
-    img: 'src/Assets/istockphoto-184838738-1024x1024.jpg',
+    category: 'energy',
+    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
   }
 ]
 
-products.forEach(donut => {
+products.forEach(crystal => {
   const html = `
   <article>
-<h2>${donut.name}</h2>
-<img src="${donut.img}" alt="${donut.picture}">
- <p>Price: ${donut.price} kr</p>
-      <p>Rating: ${donut.rating} / 5</p>
-      <p>Category: ${donut.category}</p>
+<h2>${crystal.name}</h2>
+<img src="${crystal.img}" alt="${crystal.picture}">
+ <p>Price: ${crystal.price} kr</p>
+      <p>Rating: ${crystal.rating} / 5</p>
+      <p>Category: ${crystal.category}</p>
     </article>
     `;
     productContainer.innerHTML += html;
