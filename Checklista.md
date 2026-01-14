@@ -1,16 +1,23 @@
-KATEGORIER
-1. Chocklad
--Donut ring med chockladglasyr
--Chokladfylld donut
--Mörk chocklad och hasselnöt
 
-2. Frukt
--Äpple/Kanel
+#Skapa 10 olika donuts och tre kategorier 
+1. Chocolate
+-Donut ring with chocolate glaze
+-Chocolate filled donut
+-Dark chocolate and hazelnut
+
+2. Fruit
+-Apple and cinnamon donut
 -Strawbrry
 -Blueberry
-Hallon
+-Raspberry
 
-3. Vanilj
--Salt karamell och mandel
--Vaniljfylld donut
--Vanilj glaze
+3. Vanilla
+-Salt caramel and almond
+-Vanilla filled donut
+-Vanilla glazed donut
+
+#Skapa en array 
+
+#Skapa en loop
+
+#Antal 
