@@ -1,23 +1,14 @@
-
-#Skapa 10 olika donuts och tre kategorier 
-1. Chocolate
--Donut ring with chocolate glaze
--Chocolate filled donut
--Dark chocolate and hazelnut
-
-2. Fruit
--Apple and cinnamon donut
--Strawbrry
--Blueberry
--Raspberry
-
-3. Vanilla
--Salt caramel and almond
--Vanilla filled donut
--Vanilla glazed donut
-
-#Skapa en array 
-
-#Skapa en loop
-
-#Antal 
+VECKA 1:
+1.Skapa en array
+Varje produkt är ett objekt med egenskaper:
+  - name 
+  - price 
+  - rating
+  - category 
+  - image 
+2.Skapa totalt 10 produkter i arrayen.
+3. Alla produkter ska fördelas i tre olika kategorier
+- Healing
+-Energy
+-Protection
+4. 
