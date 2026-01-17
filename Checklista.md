@@ -11,4 +11,6 @@ Varje produkt är ett objekt med egenskaper:
 - Healing
 -Energy
 -Protection
-4. 
+4. Filtrera produkterna
+5. Sortera produkterna
+6.

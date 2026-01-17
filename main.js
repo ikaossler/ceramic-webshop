@@ -2,9 +2,13 @@
 Pseudokod:
 VECKA 1:
 1.Skapa en array
-2. Skapa en loop
+2.Skapa en loop 
+3. Skapa + - knapp för  varje produkt 
+4. Skapa filtrering 
+5. Återställa filter
 */
 
+//Array
 const productContainer = document.querySelector('#product-list');
 
 const products = [
@@ -82,6 +86,7 @@ const products = [
   }
 ]
 
+//Loop
 products.forEach(crystal => {
   const html = `
   <article>
@@ -90,7 +95,39 @@ products.forEach(crystal => {
  <p>Price: ${crystal.price} kr</p>
       <p>Rating: ${crystal.rating} / 5</p>
       <p>Category: ${crystal.category}</p>
+      <button class="subtract">-</button>
+<input type="number" value="0" class="currentCount"</input>
+<button class="add">+</button>
     </article>
     `;
     productContainer.innerHTML += html;
 })
+
+const minus = document.querySelectorAll('.subtract');
+const plus = document.querySelectorAll('.add');
+const currentCount = document.querySelectorAll('.currentCount');
+
+minus.forEach(button => {
+  button.addEventListener('click', subtract);
+});
+
+plus.forEach(button => {
+  button.addEventListener('click', add);
+});
+
+function subtract(event) {
+  const btn = event.target; //knappen som klickas
+  const article =btn.parentElement; //föräldrarelement (article)
+  const input = article.querySelector('.currentCount'); //input i sammma artikel
+  
+  let currentValue = Number(input.value);
+    input.value = currentValue -1; 
+}
+function add(event) {
+    const btn = event.target; //knappen som klickas
+  const article =btn.parentElement; //föräldrarelement (article)
+  const input = article.querySelector('.currentCount'); //input i sammma artikel
+  
+  let currentValue = Number(input.value);
+    input.value = currentValue +1; 
+}
