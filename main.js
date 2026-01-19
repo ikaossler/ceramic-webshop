@@ -1,3 +1,13 @@
+/*
+VECKA 1:
+1. Skapa en array
+2. Knappar, plus/minus
+3. Filterknappar för varje kategori
+4. Resetbutton
+5. Sortering
+*/
+
+
 //Array
 const productContainer = document.querySelector('#product-list');
 
@@ -94,6 +104,20 @@ function renderProducts(list) {
   });
   setupButtons();
 }
+
+const sortNameBtn = document.getElementById('sort-name');
+const sortPriceBtn = document.getElementById('sort-price');
+
+sortNameBtn.addEventListener('click', () => {
+  const sortedByName = [...products].sort((a, b) => a.name.localeCompare(b.name));
+  renderProducts(sortedByName);
+});
+
+sortPriceBtn.addEventListener('click', () => {
+  const sortedByPrice = [...products].sort((a, b) => a.price - b.price);
+  renderProducts(sortedByPrice);
+});
+
 
 // Knappfunktioner plus och minus
 function setupButtons() {
