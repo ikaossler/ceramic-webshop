@@ -13,20 +13,25 @@
     </header>
     
     <main>
-      <section class="filter-category">
-        <button>Healing</button>
-         <button>Protection</button>
-          <button>Energy</button>
-          <button id="resetbtn">Reset filter</button>
-      </section>
-      <button id="sort-name">Sortera efter namn</button>
-<button id="sort-price">Sortera efter pris</button>
+
+   <select id="product-filter">
+  <option value="all" selected>All</option>
+  <option value="healing">Healing</option>
+  <option value="protection">Protection</option>
+  <option value="energy">Energy</option>
+</select>
+
+ <select id="product-sort">
+  <option value="name">Sort after namne</option>
+  <option value="price">Sort after price</option>
+
+</select>
 
       <section id="product-list"></section>
     </main>
   
     <footer>
-      footer
+      footerx
     </footer>
     <script src="main.js"></script>
   </body>

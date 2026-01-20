@@ -105,18 +105,15 @@ function renderProducts(list) {
   setupButtons();
 }
 
-const sortNameBtn = document.getElementById('sort-name');
-const sortPriceBtn = document.getElementById('sort-price');
 
-sortNameBtn.addEventListener('click', () => {
+//Sorterng av produkter
+const sortMenu = document.getElementById('product-sort');
+
+sortMenu.addEventListener('change', (event) => {
   const sortedByName = [...products].sort((a, b) => a.name.localeCompare(b.name));
   renderProducts(sortedByName);
 });
 
-sortPriceBtn.addEventListener('click', () => {
-  const sortedByPrice = [...products].sort((a, b) => a.price - b.price);
-  renderProducts(sortedByPrice);
-});
 
 
 // Knappfunktioner plus och minus
@@ -149,23 +146,20 @@ function add(event) {
   input.value = currentValue + 1;
 }
 
-// Hämta filterknappar och resetknapp
-const filterProducts = document.querySelectorAll('.filter-category button');
-const clearFilterBtn = document.getElementById('resetbtn');
+// Hämta dropdownmeny for filter
+const filterProducts = document.querySelector('#product-filter');
 
 // Filtrering
-filterProducts.forEach(button => {
-  button.addEventListener('click', (event) => {
-    const category = event.target.textContent.toLowerCase();
-    const filteredProducts = products.filter(product => product.category === category);
+filterProducts.addEventListener('change', (event) => {
+  const category = event.target.value;
+  if (category === 'all') { 
+    renderProducts(products);
+  } else {
+    const filteredProducts = products.filter(product => product.category === category); 
     renderProducts(filteredProducts);
-  });
+  }
 });
 
-// Återställ filter 
-clearFilterBtn.addEventListener('click', () => {
-  renderProducts(products);
-});
 
 // Rendera alla produkter första gången
 renderProducts(products);
