@@ -7,84 +7,122 @@ VECKA 1:
 5. Sortering
 */
 
+/* VECKA 2:
+#Skapa en "buy"-button i Render-listan och sätt en eventlistener p den. 
+#Skapa en "cart" button i html
+#Koppla samman plus- och minusknapparna med köp-knappen.
+#Få produkterna att visas i html 
+#Skapa en knapp "Show Cart" i <header>... också en dölj knapp när den är öppen?
+#Cart struktur:
+-Är en section med class hidden
+-Innehåller en lisa av produkter
+-Total summa för alla produkter
+-Knappt för att lägga till eller ta bort fler objekt i varukorgen / ta bort helt
+#Totalsumma med effekt och timer
+#
+*/
 
-//Array
+
+//Array för kundkorg
+const cart = [];
+const cartSection = document.querySelector('#cart');
+
+
+
+//Array för alla produkter
 const productContainer = document.querySelector('#product-list');
 
 const products = [
+
+  //Angry cats
     {
-    name: 'Amethyst',
+      id: 1,
+    name: 'Grumpy Gus',
+    price: 180,
+    rating: 4,
+    category: 'angry cats',
+    img: 'Assets/istockphoto-1350191166-1024x1024.jpg'
+  },
+  {
+    id: 2,
+    name: 'Furious Fiona',
+    price: 200,
+    rating: 5,
+    category: 'angry cats',
+    img: 'Assets/istockphoto-1318688874-1024x1024.jpg'
+  },
+  {
+    id: 3,
+    name: 'Mr Scrooge',
+    price: 160,
+    rating: 3,
+    category: 'angry cats',
+    img: 'Assets/istockphoto-936176546-1024x1024.jpg'
+  },
+
+  //Happy cats
+  {
+    id: 4,
+    name: 'Happy',
+    price: 210,
+    rating: 5,
+    category: 'happy cats',
+    img: 'Assets/photo-1543852786-1cf6624b9987.avif'
+  },
+  {
+    id: 5,
+    name: 'Joy',
+    price: 190,
+    rating: 4,
+    category: 'happy cats',
+    img: 'Assets/istockphoto-492186862-1024x1024.jpg'
+  },
+  {
+    id: 6,
+    name: 'Cheerful Charlie',
+    price: 200,
+    rating: 5,
+    category: 'happy cats',
+    img: 'Assets/istockphoto-1366347000-1024x1024.jpg'
+  },
+
+  //Kittens
+  {
+    id: 7,
+    name: 'Noodle',
     price: 150,
     rating: 5,
-    category: 'healing',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg'
+    category: 'kittens',
+    img: 'Assets/istockphoto-138101629-1024x1024.jpg'
   },
   {
-    name: 'Rose Quertz',
-    price: 110,
+    id: 8,
+    name: 'Tiny Tim',
+    price: 140,
     rating: 4,
-    category: 'healing',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
+    category: 'kittens',
+    img: 'Assets/istockphoto-106519096-1024x1024.jpg'
   },
   {
-    name: 'Aventurine',
-    price: 100,
-    rating: 3,
-    category: 'healing',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
-  },
-  {
-    name: 'Smoky Quartz',
+    id: 9,
+    name: 'Bisquit',
     price: 130,
     rating: 4,
-    category: 'protection',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
+    category: 'kittens',
+    img: 'Assets/istockphoto-91626487-1024x1024.jpg'
   },
   {
-    name: 'Obsidian',
-    price: 110,
-    rating: 4,
-    category: 'protection',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
-  },
-  {
-    name: 'Red Jasper',
-    price: 140,
-    rating: 5,
-    category: 'protection',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
-  },
-  {
-    name: 'Citrine',
+    id: 10,
+    name: 'Mittens',
     price: 160,
     rating: 5,
-    category: 'energy',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
+    category: 'kittens',
+    img: 'Assets/istockphoto-936350406-1024x1024.jpg'
   },
-  {
-    name: 'Carnelian',
-    price: 140,
-    rating: 4,
-    category: 'energy',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
-  },
-  {
-    name: 'Sodalite',
-    price: 120,
-    rating: 3,
-    category: 'energy',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
-  },
-  {
-    name: 'Apatite',
-    price: 130,
-    rating: 3,
-    category: 'energy',
-    img: 'src/Assets/istockphoto-176071753-1024x1024.jpg',
-  }
+
 ];
 
-// Funktion för att rendera produkter
+// Render-list, funktion för att rendera produkter 
 function renderProducts(list) {
   productContainer.innerHTML = '';
   list.forEach(product => {
@@ -95,28 +133,74 @@ function renderProducts(list) {
         <p>Price: ${product.price} kr</p>
         <p>Rating: ${product.rating} / 5</p>
         <p>Category: ${product.category}</p>
-        <button class="subtract">-</button>
-        <input type="number" value="0" class="currentCount">
-        <button class="add">+</button>
+        <button class="subtract" data-id="${product.id}">-</button>
+        <input type="number" value="0" class="currentCount" id="amount-${product.id}">
+        <button class="add" data-id="${product.id}">+</button>
+        <button class="buy-btn" data-id="${product.id}">Buy</button>
       </article>
     `;
     productContainer.innerHTML += html;
   });
-  setupButtons();
+
+  const buyButtons = document.querySelectorAll('.buy-btn');
+  buyButtons.forEach(btn => {
+    btn.addEventListener('click', addProductsToCart);
+  });
+  setupButtons()
+ 
 }
 
 
-//Sorterng av produkter
-const sortMenu = document.getElementById('product-sort');
+//SORTETING
+const sortMenu = document.getElementById('product-sort'); // Hämta dropdown-elementet
+sortMenu.addEventListener('change', sortProducts); //eventlistener
 
-sortMenu.addEventListener('change', (event) => {
-  const sortedByName = [...products].sort((a, b) => a.name.localeCompare(b.name));
-  renderProducts(sortedByName);
+
+function sortProducts() {
+  const selectedSortValue = sortMenu.value; // Funktion
+
+  switch(selectedSortValue) {               // Kolla vilket värde dropdown-menyn 
+    case 'low':                            // Om värdet är 'low' (pris lågt till högt)
+      const sortedLow = [...products]     // Skapa en kopia av products-arrayen (så originalet inte ändras)
+        .sort((a, b) => a.price - b.price); // Sortera kopian på pris i stigande ordning
+      renderProducts(sortedLow);           // Visa den sorterade listan i gränssnittet
+      break;                              // Avsluta switch-satsen efter denna case
+
+    case 'high':                          // Om värdet är 'high' (pris högt till lågt)
+      const sortedHigh = [...products]   // Kopiera produkterna igen
+        .sort((a, b) => b.price - a.price); // Sortera på pris i fallande ordning
+      renderProducts(sortedHigh);         // Visa den sorterade listan
+      break;                             // Avsluta switch
+
+    case 'name':                         // Om värdet är 'name' (sortera på namn)
+      const sortedName = [...products]  // Kopiera produkterna
+        .sort((a, b) => a.name.localeCompare(b.name)); // Sortera alfabetiskt efter namn
+      renderProducts(sortedName);        // Visa den sorterade listan
+      break;                            // Avsluta switch
+
+    default:                           // Om inget av ovan stämmer (t.ex. 'all' eller något annat)
+      renderProducts(products);        // Visa original-listan utan sortering
+      break;                          // Avsluta switch
+  }
+}
+
+
+
+// FILTRERING
+const filterProducts = document.querySelector('#product-filter');
+
+filterProducts.addEventListener('change', (event) => {
+  const category = event.target.value;
+  if (category === 'all') { 
+    renderProducts(products);
+  } else {
+    const filteredProducts = products.filter(product => product.category === category); 
+    renderProducts(filteredProducts);
+  }
 });
 
 
-
-// Knappfunktioner plus och minus
+//PLUS OCH MINUS-KNAPPAR
 function setupButtons() {
   const minus = document.querySelectorAll('.subtract');
   const plus = document.querySelectorAll('.add');
@@ -146,20 +230,45 @@ function add(event) {
   input.value = currentValue + 1;
 }
 
-// Hämta dropdownmeny for filter
-const filterProducts = document.querySelector('#product-filter');
+renderProducts(products); //Visar alla produkter direkt
 
-// Filtrering
-filterProducts.addEventListener('change', (event) => {
-  const category = event.target.value;
-  if (category === 'all') { 
-    renderProducts(products);
+//Funktion för att välja antal av ett specifik objekt att lägga till i kassan
+ function addProductsToCart(event) {
+  const clickedId = Number(event.target.dataset.id);
+  const product = products.find(p => p.id ===clickedId);
+
+  if (!product) return;
+
+  const inputField = document.querySelector(`#amount-${clickedId}`);
+  let amount = Number(inputField.value);
+
+  if (amount <= 0) return;
+
+  inputField.value = 0;
+
+  const existing = cart.find(p => p.id === clickedId);
+
+  if (!existing) {
+    cart.push({ ...product, amount });
   } else {
-    const filteredProducts = products.filter(product => product.category === category); 
-    renderProducts(filteredProducts);
+    existing.amount += amount;
   }
-});
 
+printCart();
+}
 
-// Rendera alla produkter första gången
-renderProducts(products);
+//skriver ut innehållet i html
+function printCart() {
+  cartSection.innerHTML ='';
+
+  cart.forEach(item => {
+    cartSection.innerHTML += `
+    <article>
+        <h3>${item.name}</h3>
+        <p>Antal: ${item.amount}</p>
+        <p>Pris per st: ${item.price} kr</p>
+        <p>Summa: ${item.price * item.amount} kr</p>
+      </article>
+    `;
+  });
+}
