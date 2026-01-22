@@ -10,11 +10,15 @@
   <body>
     <header>
       header
-      <section id="cart"></section>
-      <button class="show-cart-btn">Show Cart</button>
+   <button id="toggle-cart-btn">Show Cart</button>
     </header>
     
     <main>
+      <section id="cart" class="hidden">
+  <div id="cart-list"></div>
+  <p id="cart-total"></p>
+</section>
+        
 
    <select id="product-filter">
   <option value="all" selected>All</option>

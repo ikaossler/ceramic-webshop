@@ -18,6 +18,7 @@ VECKA 1:
 -Innehåller en lisa av produkter
 -Total summa för alla produkter
 -Knappt för att lägga till eller ta bort fler objekt i varukorgen / ta bort helt
+#Visa/dölj kundvagnen
 #Totalsumma med effekt och timer
 #
 */
@@ -134,7 +135,7 @@ function renderProducts(list) {
         <p>Rating: ${product.rating} / 5</p>
         <p>Category: ${product.category}</p>
         <button class="subtract" data-id="${product.id}">-</button>
-        <input type="number" value="0" class="currentCount" id="amount-${product.id}">
+        <input type="number" value="0" min="0" class="currentCount" id="amount-${product.id}">
         <button class="add" data-id="${product.id}">+</button>
         <button class="buy-btn" data-id="${product.id}">Buy</button>
       </article>
@@ -242,7 +243,7 @@ renderProducts(products); //Visar alla produkter direkt
   const inputField = document.querySelector(`#amount-${clickedId}`);
   let amount = Number(inputField.value);
 
-  if (amount <= 0) return;
+  if (amount < 1) return; //stop om det är 0 eller negativt
 
   inputField.value = 0;
 
@@ -257,18 +258,97 @@ renderProducts(products); //Visar alla produkter direkt
 printCart();
 }
 
-//skriver ut innehållet i html
 function printCart() {
-  cartSection.innerHTML ='';
+  const cartList = document.querySelector('#cart-list');
+  const cartTotal = document.querySelector('#cart-total');
 
-  cart.forEach(item => {
-    cartSection.innerHTML += `
-    <article>
-        <h3>${item.name}</h3>
-        <p>Antal: ${item.amount}</p>
-        <p>Pris per st: ${item.price} kr</p>
-        <p>Summa: ${item.price * item.amount} kr</p>
-      </article>
+  cartList.innerHTML = ''; // töm listan
+
+  let totalSum = 0;
+
+  cart.forEach((item, index) => {
+    totalSum += item.price * item.amount;
+
+    cartList.innerHTML += `
+      <p>
+        ${item.name}:
+        <button data-id="${item.id}" class="decrease-cart-product">-</button>
+        ${item.amount} st
+        <button data-id="${item.id}" class="increase-cart-product">+</button>
+        <button data-id="${index}" class="delete-product">Radera</button>
+      </p>
     `;
+
+    cartTotal.classList.add('highlight');
+setTimeout(() => {
+  cartTotal.classList.remove('highlight');
+}, 500);
   });
+
+  cartTotal.textContent = `Total summa: ${totalSum} kr`;
+
+  addCartButtonsListeners();
 }
+
+function addCartButtonsListeners() {
+  const deleteButtons = document.querySelectorAll('button.delete-product');
+  deleteButtons.forEach(btn => btn.addEventListener('click', deleteProductFromCart));
+
+  const decreaseButtons = document.querySelectorAll('button.decrease-cart-product');
+  decreaseButtons.forEach(btn => btn.addEventListener('click', decreaseProductFromCart));
+
+  const increaseButtons = document.querySelectorAll('button.increase-cart-product');
+  increaseButtons.forEach(btn => btn.addEventListener('click', increaseProductFromCart));
+}
+
+function decreaseProductFromCart(e) {
+  const productId = Number(e.target.dataset.id);
+  const product = cart.find(p => p.id === productId);
+
+  if (!product) return;
+
+  if (product.amount > 1) {
+    product.amount--;
+  } else {
+    // Om det blir 0 så ta bort produkten helt
+    const index = cart.findIndex(p => p.id === productId);
+    if (index > -1) cart.splice(index, 1);
+  }
+
+  printCart();
+}
+
+function increaseProductFromCart(e) {
+  const productId = Number(e.target.dataset.id);
+  const product = cart.find(p => p.id === productId);
+
+  if (!product) return;
+
+  product.amount++;
+  printCart();
+}
+
+function deleteProductFromCart(e) {
+  const index = Number(e.target.dataset.id);
+  cart.splice(index, 1);
+  printCart();
+}
+
+//VISA/DÖLJ VARUKORGEN
+
+const toggleCartBtn = document.querySelector('#toggle-cart-btn');
+
+toggleCartBtn.addEventListener('click', () => {
+  const isHidden = cartSection.classList.contains('hidden');
+
+  if (isHidden) {
+    cartSection.classList.remove('hidden');
+    toggleCartBtn.textContent = 'Hide Cart';
+  } else {
+    cartSection.classList.add('hidden');
+    toggleCartBtn.textContent = 'Show Cart';
+  }
+});
+
+
+
