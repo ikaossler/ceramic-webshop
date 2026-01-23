@@ -12,6 +12,26 @@ article img{
     width: 150px;
 }
 
+#cart {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  visibility: visible;
+  will-change: opacity, transform;
+}
+
+#cart.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#cart.hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 #cart-total {
   transition: color 0.6s ease;
 }

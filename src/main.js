@@ -23,6 +23,8 @@ VECKA 1:
 #
 */
 
+let cartOpenedManually = false;
+
 
 //Array för kundkorg
 const cart = [];
@@ -236,14 +238,14 @@ renderProducts(products); //Visar alla produkter direkt
 //Funktion för att välja antal av ett specifik objekt att lägga till i kassan
  function addProductsToCart(event) {
   const clickedId = Number(event.target.dataset.id);
-  const product = products.find(p => p.id ===clickedId);
+  const product = products.find(p => p.id === clickedId);
 
   if (!product) return;
 
   const inputField = document.querySelector(`#amount-${clickedId}`);
   let amount = Number(inputField.value);
 
-  if (amount < 1) return; //stop om det är 0 eller negativt
+  if (amount < 1) return;
 
   inputField.value = 0;
 
@@ -255,8 +257,13 @@ renderProducts(products); //Visar alla produkter direkt
     existing.amount += amount;
   }
 
-printCart();
+  printCart();
+
+  if (!cartOpenedManually) {
+    showCartTemporarily();
+  }
 }
+
 
 function printCart() {
   const cartList = document.querySelector('#cart-list');
@@ -338,17 +345,52 @@ function deleteProductFromCart(e) {
 
 const toggleCartBtn = document.querySelector('#toggle-cart-btn');
 
-toggleCartBtn.addEventListener('click', () => {
-  const isHidden = cartSection.classList.contains('hidden');
 
-  if (isHidden) {
-    cartSection.classList.remove('hidden');
-    toggleCartBtn.textContent = 'Hide Cart';
-  } else {
+/*PSEUDOKOD
+#När användaren klickar på buy:
+-Lägg till produkt i cart
+-Rendera cart
+-Ta bort .hidden från cart (visa)
+-Starta timer (2sek kanske)
+#När timer är slut:
+-Lägg till .hidden på cart (dölj)
+*/
+
+
+function showCart() {
+  cartSection.classList.add('visible');
+  cartSection.classList.remove('hidden');
+}
+
+function hideCart() {
+  cartSection.classList.remove('visible');
+  setTimeout(() => {
     cartSection.classList.add('hidden');
+  }, 300); // matchar CSS-transitionen
+}
+
+function showCartTemporarily() {
+  if (cartOpenedManually) return; // Om kundvagnen är öppnad manuellt, gör inget
+  showCart();
+  setTimeout(() => {
+    if (!cartOpenedManually) { // Kolla igen innan du gömmer
+      hideCart();
+    }
+  }, 1000);
+}
+
+
+function toggleCartManually() {
+  if (cartSection.classList.contains('visible')) {
+    hideCart();
     toggleCartBtn.textContent = 'Show Cart';
+    cartOpenedManually = false;  // Viktigt: sätt flaggan till false när du stänger manuellt
+  } else {
+    showCart();
+    toggleCartBtn.textContent = 'Hide Cart';
+    cartOpenedManually = true;   // Viktigt: sätt flaggan till true när du öppnar manuellt
   }
-});
+}
 
 
-
+toggleCartBtn.addEventListener('click', toggleCartManually);
