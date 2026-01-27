@@ -2,14 +2,27 @@ body {
     background-color: whitesmoke;
 }
 
+.product-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
 article {
   border: 1px solid black;
 
 }
 
-article img{
+article img {
     height: auto;
     width: 150px;
+}
+
+.cartbtn {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
 }
 
 #cart {
@@ -37,4 +50,33 @@ article img{
 }
 #cart-total.highlight {
   color: yellowgreen
+}
+
+form label {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.error {
+  display: block;
+  color: red;
+  margin-top: 0.2rem;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(min-width: 768px) {
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+}
+
+@media (min-width: 1024px) {
+  .product-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

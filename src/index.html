@@ -14,11 +14,13 @@
     </header>
     
     <main>
+      <nav class="cartbtn">
       <button id="toggle-cart-btn">Show Cart</button>
       <section id="cart" class="hidden">
   <div id="cart-list"></div>
   <p id="cart-total"></p>
 </section>
+</nav>
         
 
    <select id="product-filter">
@@ -34,10 +36,25 @@
   <option value="high">Sort by price: high to low</option>
 </select>
 
+      <section id="product-list" class="product-list"></section>
 
-</select>
+      <section id="checkout" class="checkout">
+    <form>
+      <label>
+        <span>First name</span>
+        <input type="text" id="firstname" name="firstname" autocomplete="given-name" />
+        <span class="error hidden">Fel: Förnamn behöver vara minst två bokstäver</span>
+      </label>
 
-      <section id="product-list"></section>
+      <label>
+        <span>Email</span>
+        <input type="email" id="email" name="email" autocomplete="email" />
+        <span class="error hidden">Fel: E-postadressen har fel format</span>
+      </label>
+
+      <button id="orderBtn" disabled>Beställ</button>
+    </form>
+  </section>
     </main>
   
     <footer>

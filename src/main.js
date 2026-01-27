@@ -28,7 +28,7 @@ let cartOpenedManually = false;
 
 //Array för kundkorg
 const cart = [];
-const cartSection = document.querySelector('#cart');
+const cartSection = document.querySelector('#cart'); 
 
 
 
@@ -132,7 +132,7 @@ function renderProducts(list) {
     const html = `
       <article>
         <h2>${product.name}</h2>
-        <img src="${product.img}" alt="${product.name}">
+        <img src="${product.img}" alt="${product.name}"> 
         <p>Price: ${product.price} kr</p>
         <p>Rating: ${product.rating} / 5</p>
         <p>Category: ${product.category}</p>
@@ -376,7 +376,7 @@ function showCartTemporarily() {
     if (!cartOpenedManually) { // Kolla igen innan du gömmer
       hideCart();
     }
-  }, 1000);
+  }, 2000);
 }
 
 
@@ -394,3 +394,45 @@ function toggleCartManually() {
 
 
 toggleCartBtn.addEventListener('click', toggleCartManually);
+
+
+
+
+//----------------FORMULÄR----------------------------//
+
+const firstNameRegEx = /^[A-Za-z]{2,}$/; 
+const firstName = document.querySelector('#firstname');
+
+firstName.addEventListener('focusout', validateFirstNameField);
+
+function validateFirstNameField() {
+  const inputFieldValue = firstName.value.trim();
+  const isValidFirstName = firstNameRegEx.test(inputFieldValue);
+
+  if (isValidFirstName) {
+    firstName.nextElementSibling.classList.add('hidden');
+  } else {
+    firstName.nextElementSibling.classList.remove('hidden');
+  }
+}
+
+
+const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const email = document.querySelector('#email');
+
+email.addEventListener('focusout', validateEmailField);
+
+function validateEmailField() {
+  const inputFieldValue = email.value.trim();
+  const isValidEmail = emailRegEx.test(inputFieldValue);
+
+  if (isValidEmail) {
+    email.nextElementSibling.classList.add('hidden');
+  } else {
+    email.nextElementSibling.classList.remove('hidden');
+  }
+}
+
+
+
