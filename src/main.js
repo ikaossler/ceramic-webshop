@@ -1,3 +1,5 @@
+import './style.scss'
+
 /*
 VECKA 1:
 1. Skapa en array
@@ -202,6 +204,21 @@ filterProducts.addEventListener('change', (event) => {
   }
 });
 
+const resetBtn = document.getElementById('reset-btn');
+
+resetBtn.addEventListener('click', () => {
+  // Nollställ filter och sortering
+  filterProducts.value = 'all';
+  sortMenu.value = 'name';
+
+  // Sätt alla antal inputs till 0
+  document.querySelectorAll('.currentCount').forEach(input => input.value = 0);
+
+  // Rendera alla produkter
+  renderProducts(products);
+});
+
+
 
 //PLUS OCH MINUS-KNAPPAR
 function setupButtons() {
@@ -285,14 +302,26 @@ function printCart() {
         <button data-id="${index}" class="delete-product">Radera</button>
       </p>
     `;
-
-    cartTotal.classList.add('highlight');
-setTimeout(() => {
-  cartTotal.classList.remove('highlight');
-}, 500);
   });
 
+  // Lägg till checkout-knappen EFTER loopen
+  cartList.innerHTML += `<button id="checkout-btn">Go to Checkout</button>`;
+
+  // Koppla eventlistener UTANFÖR loopen
+  const checkoutBtn = document.getElementById('checkout-btn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      document.getElementById('checkout').classList.remove('hidden');
+      document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
   cartTotal.textContent = `Total summa: ${totalSum} kr`;
+
+  cartTotal.classList.add('highlight');
+  setTimeout(() => {
+    cartTotal.classList.remove('highlight');
+  }, 500);
 
   addCartButtonsListeners();
 }
@@ -366,14 +395,14 @@ function hideCart() {
   cartSection.classList.remove('visible');
   setTimeout(() => {
     cartSection.classList.add('hidden');
-  }, 300); // matchar CSS-transitionen
+  }, 300); 
 }
 
 function showCartTemporarily() {
-  if (cartOpenedManually) return; // Om kundvagnen är öppnad manuellt, gör inget
+  if (cartOpenedManually) return; 
   showCart();
   setTimeout(() => {
-    if (!cartOpenedManually) { // Kolla igen innan du gömmer
+    if (!cartOpenedManually) { 
       hideCart();
     }
   }, 2000);
@@ -384,11 +413,11 @@ function toggleCartManually() {
   if (cartSection.classList.contains('visible')) {
     hideCart();
     toggleCartBtn.textContent = 'Show Cart';
-    cartOpenedManually = false;  // Viktigt: sätt flaggan till false när du stänger manuellt
+    cartOpenedManually = false;  
   } else {
     showCart();
     toggleCartBtn.textContent = 'Hide Cart';
-    cartOpenedManually = true;   // Viktigt: sätt flaggan till true när du öppnar manuellt
+    cartOpenedManually = true;   
   }
 }
 
@@ -400,39 +429,69 @@ toggleCartBtn.addEventListener('click', toggleCartManually);
 
 //----------------FORMULÄR----------------------------//
 
-const firstNameRegEx = /^[A-Za-z]{2,}$/; 
-const firstName = document.querySelector('#firstname');
-
-firstName.addEventListener('focusout', validateFirstNameField);
-
-function validateFirstNameField() {
-  const inputFieldValue = firstName.value.trim();
-  const isValidFirstName = firstNameRegEx.test(inputFieldValue);
-
-  if (isValidFirstName) {
-    firstName.nextElementSibling.classList.add('hidden');
-  } else {
-    firstName.nextElementSibling.classList.remove('hidden');
-  }
-}
-
-
+const nameRegEx = /^[A-Za-zÅÄÖåäö]{2,}$/;
 const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const firstName = document.querySelector('#firstname');
+const lastName = document.querySelector('#lastname');
 const email = document.querySelector('#email');
+const orderBtn = document.querySelector('#orderBtn');
 
-email.addEventListener('focusout', validateEmailField);
+function validateNameField(event) {
+  const input = event.target;
+  const inputValue = input.value.trim();
+  const isValid = nameRegEx.test(inputValue);
 
-function validateEmailField() {
-  const inputFieldValue = email.value.trim();
-  const isValidEmail = emailRegEx.test(inputFieldValue);
-
-  if (isValidEmail) {
-    email.nextElementSibling.classList.add('hidden');
+  if (isValid) {
+    input.nextElementSibling.classList.add('hidden');
   } else {
-    email.nextElementSibling.classList.remove('hidden');
+    input.nextElementSibling.classList.remove('hidden');
   }
+  checkFormValidity();
 }
 
+function validateEmailField(event) {
+  const input = event.target;
+  const inputValue = input.value.trim();
+  const isValidEmail = emailRegEx.test(inputValue);
+
+  if (isValidEmail) {
+    input.nextElementSibling.classList.add('hidden');
+  } else {
+    input.nextElementSibling.classList.remove('hidden');
+  }
+  checkFormValidity();
+}
+
+function checkFormValidity() {
+  const isFirstNameValid = nameRegEx.test(firstName.value.trim());
+  const isLastNameValid = nameRegEx.test(lastName.value.trim());
+  const isEmailValid = emailRegEx.test(email.value.trim());
+
+  orderBtn.disabled = !(isFirstNameValid && isLastNameValid && isEmailValid);
+}
+
+//lyssna på både focusout och input för realtidsvalidering
+firstName.addEventListener('focusout', validateNameField);
+firstName.addEventListener('input', validateNameField);
+
+lastName.addEventListener('focusout', validateNameField);
+lastName.addEventListener('input', validateNameField);
+
+email.addEventListener('focusout', validateEmailField);
+email.addEventListener('input', validateEmailField);
+
+checkFormValidity(); //nitiera knappen rätt
 
 
+orderBtn.addEventListener('click', (e) => {
+  e.preventDefault(); 
+
+  //hämta fältvärden
+  const firstname = document.getElementById('firstname').value.trim();
+  const lastname = document.getElementById('lastname').value.trim();
+  const email = document.getElementById('email').value.trim();
+
+  console.log('Order submitted:', { firstname, lastname, email });
+
+});

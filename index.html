@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍩</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FED25D | Inlämningsuppgift 1</title>
+  </head>
+  <body>
+    <header>
+      header
+    </header>
+
+    <main>
+
+  <nav class="cartbtn">
+    <button id="toggle-cart-btn">Show Cart</button>
+    <section id="cart" class="hidden">
+      <div id="cart-list"></div>
+      <p id="cart-total"></p>
+    </section>
+  </nav>
+
+  <section id="checkout" class="checkout hidden">
+    <form>
+      <label>
+        <span>Förnamn</span>
+        <input type="text" id="firstname" name="firstname" autocomplete="given-name" />
+        <span class="error hidden">Fel: Förnamn måste innehålla minst två bokstäver (inklusive å, ä, ö)</span>
+      </label>
+
+      <label>
+        <span>Efternamn</span>
+        <input type="text" id="lastname" name="lastname" autocomplete="family-name" />
+        <span class="error hidden">Fel: Efternamn måste innehålla minst två bokstäver (inklusive å, ä, ö)</span>
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input type="email" id="email" name="email" autocomplete="email" />
+        <span class="error hidden">Fel: E-postadressen har fel format</span>
+      </label>
+
+      <button id="orderBtn" disabled>Order</button>
+    </form>
+  </section>
+
+  <select id="product-filter">
+    <option value="all" selected>All</option>
+    <option value="happy cats">Happy Cats</option>
+    <option value="angry cats">Angry Cats</option>
+    <option value="kittens">Kittens</option>
+  </select>
+
+  <select id="product-sort">
+    <option value="name">Sort by name</option>
+    <option value="low">Sort by price: low to high</option>
+    <option value="high">Sort by price: high to low</option>
+  </select>
+
+  <button id="reset-btn">Reset</button>
+
+  <section id="product-list" class="product-list"></section>
+
+</main>
+    
+    
+  
+    <footer>
+      footerx
+    </footer>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
