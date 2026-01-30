@@ -72,10 +72,17 @@ form label {
 }
 
 .error {
-  display: block;
   color: red;
-  margin-top: 0.2rem;
+  font-weight: 700; /* gör texten tjockare */
+  font-size: 1.1rem; /* lite större text */
+  border: 2px solid red; /* ram runt felmeddelandet */
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #ffe6e6; /* ljusröd bakgrund för kontrast */
+  display: inline-block;
+  margin-top: 4px;
 }
+
 
 .hidden {
   display: none;
