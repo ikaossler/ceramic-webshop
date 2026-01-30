@@ -20,3 +20,16 @@ Rabattkod och fraktberäkning
 Formulär med validering för beställning
 Visa orderöversikt och totalsumma
 Responsiv design för olika skärmstorlekar
+
+Lighthouse:
+![Desktop](<public/Assets/Lighthouse desktop.png>)
+![Mobile](<public/Assets/Lh mobile.png>)
+
+Validering:
+![HTML](<public/Assets/html validering.png>)
+![css](<public/Assets/css validator.png>)
+![js](<public/Assets/js validator.png>)
+
+
+
+
