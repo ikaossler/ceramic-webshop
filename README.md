@@ -1,21 +1,22 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/FFO6Kf7w)
-# Inlämningsuppgift 1 i JavaScript intro
+JavaScript Intro - Inlämningsuppgift 1
 
-Se kurswebben för specifikation och kravlista.
+En webbutik byggd i JavaScript där man kan filtrera, sortera och lägga produkter i kundvagn med pris- och rabattberäkningar.
 
-> [!CAUTION]
-> Deadlinen på denna uppgift är en s.k. "hård deadline". Efter deadline går det inte att pusha till repot.
+länk: https://medieinstitutet.github.io/fed25d-js-intro-inl-1-ikaossler/
 
-## Att göra i repot
-- [ ] Öppna filen `vite.config.js` och byt ut `base`-värdet mot ditt repos adress.
-- [ ] Gå in på Settings-fliken i ditt repo och aktivera GitHub Pages. Välj "GitHub Actions" som alternativ.
-- [ ] Se till att adressen till din GitHub Pages finns på repots startsida (via kugghjulet).
-
-Om "Pages"-actionet misslyckas första gången så borde det gå igenom efter att du gör en ny push. Alternativt kan du gå in på "Actions"-fliken och välja "Re-run failed jobs" efter att du har aktiverat GitHub Pages.
-
-Om din CSS/bilder inte syns så har du förmodligen inte ändrat/skrivit fel adress i `vite.config.js`-filen.
-
-GitHub Pages-cachen är också ganska "aggressiv"/beständig. Öppna "DevTools" i webbläsaren, klicka på "Network"-fliken och klicka sedan i "Disable cache". Håll DevTools uppe och ladda om sidan, så borde det släppa.
+OBS! När man går in i länken via GitHub Pages så är det en gamal sida som kommer upp, men om man uppdaterar sidan kommer rätt upp (webbshop me keramik)
 
 
+HTML
+CSS
+JavaScript
+Vite 
 
+Funktioner
+Visa produkter med bild, namn, pris och kategori
+Filtrera och sortera produkter
+Lägg till och ta bort produkter i kundvagn
+Rabattkod och fraktberäkning
+Formulär med validering för beställning
+Visa orderöversikt och totalsumma
+Responsiv design för olika skärmstorlekar
