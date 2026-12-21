@@ -63,3 +63,20 @@ test('en köpt produkt hamnar i varukorgen', async({ page }) => {
     await expect(page.getByText('1 st')).toBeVisible();
     await expect(page.getByText(/Sum: \d+ kr/)).toBeVisible();
 })
+
+/*---------------------------------------------
+--------------------MONDAY-BUG-TEST------------
+---------------------------------------------*/
+test('Måndagsrabatten visas INTE på en tisdag', async ({ page }) => {
+    // Arrange: låtsas att det är tisdag 15 december 2026 kl. 12.00
+    await page.clock.setFixedTime(new Date('2026-12-15T12:00:00'));
+    await page.goto('./');
+
+    // Act: köp en produkt och öppna varukorgen
+    await page.getByRole('button', { name: '+' }).first().click();
+    await page.getByRole('button', { name: 'Buy' }).first().click();
+    await page.getByRole('button', { name: 'Show Cart' }).click();
+
+    // Assert 
+    await expect(page.getByText('Monday discount')).toHaveCount(0);
+});
