@@ -46,3 +46,20 @@ test('sortering på ptis low to hight visar billigast först', async ({ page }) 
     // Assert: priserna på sidan ska redan vara sorterade
     expect(prices).toEqual(sortedPrices);
 })
+
+/*---------------------------------------------
+--------------------CART-TEST------------------
+---------------------------------------------*/
+test('en köpt produkt hamnar i varukorgen', async({ page }) => {
+    // Arrange
+    await page.goto('./');
+
+    // Act: köp den första produkten och öppna varukorgen
+    await page.getByRole('button', { name: '+' }).first().click();
+    await page.getByRole('button', { name: 'Buy' }).first().click();
+    await page.getByRole('button', { name: 'Show Cart' }).click();
+
+    // Assert: varukorgen visar 1 st och en summa
+    await expect(page.getByText('1 st')).toBeVisible();
+    await expect(page.getByText(/Sum: \d+ kr/)).toBeVisible();
+})
