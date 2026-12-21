@@ -1,5 +1,5 @@
 body {
-    background-color: whitesmoke;
+  background-color: whitesmoke;
 }
 
 .product-list {
@@ -11,12 +11,11 @@ body {
 
 article {
   border: 1px solid black;
-
 }
 
 article img {
-    height: auto;
-    width: 150px;
+  height: auto;
+  width: 150px;
 }
 
 .cartbtn {
@@ -38,11 +37,13 @@ article img {
   width: 300px;
   background-color: white;
   border: 1px solid #ccc;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
   opacity: 0;
   transform: translateY(-20px);
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
   visibility: visible;
   will-change: opacity, transform;
 }
@@ -63,7 +64,7 @@ article img {
   transition: color 0.6s ease;
 }
 #cart-total.highlight {
-  color: yellowgreen
+  color: yellowgreen;
 }
 
 form label {
@@ -83,16 +84,15 @@ form label {
   margin-top: 4px;
 }
 
-
 .hidden {
   display: none;
 }
 
-@media(min-width: 768px) {
-.product-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-}
+@media (min-width: 768px) {
+  .product-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 1024px) {

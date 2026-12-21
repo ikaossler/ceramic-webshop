@@ -1,7 +1,7 @@
 #Beställningssidan ska vara en sida; du ska inte växla mellan kundkorg och produktöversikt t.ex. Det räcker alltså med en HTML-fil och tillhörande JavaScript-kod.
 
 #Webbshoppen ska vara responsiv. Egen design.
--Mobil 
+-Mobil
 -Tablet
 -Desktop
 

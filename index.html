@@ -2,167 +2,248 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍩</text></svg>">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍩</text></svg>"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FED25D | Inlämningsuppgift 1</title>
   </head>
   <body>
-    <header>
-      header
-    </header>
+    <header>header</header>
 
     <main>
+      <nav class="cartbtn">
+        <button id="toggle-cart-btn">Show Cart</button>
+        <section id="cart" class="hidden">
+          <div id="cart-list"></div>
+          <p id="cart-total"></p>
+        </section>
+      </nav>
 
-  <nav class="cartbtn">
-    <button id="toggle-cart-btn">Show Cart</button>
-    <section id="cart" class="hidden">
-      <div id="cart-list"></div>
-      <p id="cart-total"></p>
-    </section>
-  </nav>
+      <section id="checkout" class="checkout hidden">
+        <form id="order-form" novalidate>
+          <label>
+            <span>First name</span>
+            <input
+              type="text"
+              id="firstname"
+              name="firstname"
+              autocomplete="given-name"
+              required
+            />
+            <span class="error hidden"
+              >First name must contain at least two letters</span
+            >
+          </label>
 
-  <section id="checkout" class="checkout hidden">
-  <form id="order-form" novalidate>
-    <label>
-      <span>First name</span>
-      <input type="text" id="firstname" name="firstname" autocomplete="given-name" required />
-      <span class="error hidden">First name must contain at least two letters</span>
-    </label>
+          <label>
+            <span>Last name</span>
+            <input
+              type="text"
+              id="lastname"
+              name="lastname"
+              autocomplete="family-name"
+              required
+            />
+            <span class="error hidden"
+              >Last name must contain at least two letters</span
+            >
+          </label>
 
-    <label>
-      <span>Last name</span>
-      <input type="text" id="lastname" name="lastname" autocomplete="family-name" required />
-      <span class="error hidden">Last name must contain at least two letters</span>
-    </label>
+          <label>
+            <span>Address</span>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              autocomplete="street-address"
+              required
+            />
+            <span class="error hidden">Please enter your address</span>
+          </label>
 
-    <label>
-      <span>Address</span>
-      <input type="text" id="address" name="address" autocomplete="street-address" required />
-      <span class="error hidden">Please enter your address</span>
-    </label>
+          <label>
+            <span>Postal code</span>
+            <input
+              type="text"
+              id="postalcode"
+              name="postalcode"
+              autocomplete="postal-code"
+              required
+            />
+            <span class="error hidden">Please enter your postal code</span>
+          </label>
 
-    <label>
-      <span>Postal code</span>
-      <input type="text" id="postalcode" name="postalcode" autocomplete="postal-code" required />
-      <span class="error hidden">Please enter your postal code</span>
-    </label>
+          <label>
+            <span>City</span>
+            <input
+              type="text"
+              id="city"
+              name="city"
+              autocomplete="address-level2"
+              required
+            />
+            <span class="error hidden">Please enter your city</span>
+          </label>
 
-    <label>
-      <span>City</span>
-      <input type="text" id="city" name="city" autocomplete="address-level2" required />
-      <span class="error hidden">Please enter your city</span>
-    </label>
+          <label>
+            <span>Mobile phone</span>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              autocomplete="tel"
+              required
+            />
+            <span class="error hidden">Please enter a valid phone number</span>
+          </label>
 
+          <label>
+            <span>Email</span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+            <span class="error hidden">Please enter a valid email address</span>
+          </label>
 
-    <label>
-      <span>Mobile phone</span>
-      <input type="tel" id="phone" name="phone" autocomplete="tel" required />
-      <span class="error hidden">Please enter a valid phone number</span>
-    </label>
+          <fieldset>
+            <legend>Payment method</legend>
 
-    <label>
-      <span>Email</span>
-      <input type="email" id="email" name="email" autocomplete="email" required />
-      <span class="error hidden">Please enter a valid email address</span>
-    </label>
+            <label>
+              <input type="radio" name="payment" value="card" checked />
+              Card
+            </label>
 
-    <fieldset>
-      <legend>Payment method</legend>
+            <label>
+              <input type="radio" name="payment" value="invoice" />
+              Invoice
+            </label>
 
-      <label>
-        <input type="radio" name="payment" value="card" checked />
-        Card
-      </label>
+            <label>
+              <span>Portkod (valfritt)</span>
+              <input
+                type="text"
+                id="portcode"
+                name="portcode"
+                autocomplete="off"
+              />
+              <span class="error hidden">Ange en giltig portkod</span>
+            </label>
 
-      <label>
-        <input type="radio" name="payment" value="invoice" />
-        Invoice
-      </label>
+            <label>
+              <input
+                type="checkbox"
+                id="newsletter"
+                name="newsletter"
+                checked
+              />
+              Jag vill prenumerera på nyhetsbrev
+            </label>
+          </fieldset>
 
-      <label>
-  <span>Portkod (valfritt)</span>
-  <input type="text" id="portcode" name="portcode" autocomplete="off" />
-  <span class="error hidden">Ange en giltig portkod</span>
-</label>
+          <div id="card-details">
+            <label>
+              <span>Card number</span>
+              <input
+                type="text"
+                id="cardnumber"
+                name="cardnumber"
+                autocomplete="cc-number"
+              />
+            </label>
 
-<label>
-  <input type="checkbox" id="newsletter" name="newsletter" checked />
-  Jag vill prenumerera på nyhetsbrev
-</label>
+            <label>
+              <span>Expiry date (MM/YY)</span>
+              <input
+                type="text"
+                id="cardexpiry"
+                name="cardexpiry"
+                autocomplete="cc-exp"
+              />
+            </label>
 
-    </fieldset>
+            <label>
+              <span>CVC</span>
+              <input
+                type="text"
+                id="cardcvc"
+                name="cardcvc"
+                autocomplete="cc-csc"
+              />
+            </label>
+          </div>
 
-    <div id="card-details">
-      <label>
-        <span>Card number</span>
-        <input type="text" id="cardnumber" name="cardnumber" autocomplete="cc-number" />
-      </label>
+          <div id="invoice-details" class="hidden">
+            <label>
+              <span>Personal number</span>
+              <input
+                type="text"
+                id="personalnumber"
+                name="personalnumber"
+                autocomplete="off"
+              />
+              <span class="error hidden"
+                >Please enter a valid personal number</span
+              >
+            </label>
+          </div>
 
-      <label>
-        <span>Expiry date (MM/YY)</span>
-        <input type="text" id="cardexpiry" name="cardexpiry" autocomplete="cc-exp" />
-      </label>
+          <label>
+            <input
+              type="checkbox"
+              id="privacy"
+              name="privacy"
+              required
+              checked
+            />
+            I agree to the processing of personal data
+            <span class="error hidden">You must agree before submitting</span>
+          </label>
+          <label>
+            <div id="order-summary"></div>
+            <span>Discount code</span>
+            <input
+              type="text"
+              id="discount-code"
+              name="discount-code"
+              autocomplete="off"
+            />
+            <span class="error hidden">Ogiltlig </span>
+          </label>
 
-      <label>
-        <span>CVC</span>
-        <input type="text" id="cardcvc" name="cardcvc" autocomplete="cc-csc" />
-      </label>
-    </div>
+          <div class="form-buttons">
+            <button type="reset" id="reset-order">Reset order</button>
+            <button type="submit" id="orderBtn" disabled>Order</button>
+          </div>
+        </form>
+      </section>
 
-    <div id="invoice-details" class="hidden">
-      <label>
-        <span>Personal number</span>
-        <input type="text" id="personalnumber" name="personalnumber" autocomplete="off" />
-        <span class="error hidden">Please enter a valid personal number</span>
-      </label>
-    </div>
+      <div id="discountMessage" class="hidden"></div>
 
-    <label>
-      <input type="checkbox" id="privacy" name="privacy" required checked />
-      I agree to the processing of personal data
-      <span class="error hidden">You must agree before submitting</span>
-    </label>
-<label>
-  <div id="order-summary"></div>
-  <span>Discount code</span>
-  <input type="text" id="discount-code" name="discount-code" autocomplete="off" />
-  <span class="error hidden">Ogiltlig </span>
-</label>
+      <select id="product-filter">
+        <option value="all" selected>All categories</option>
+        <option value="drinkware">Drinkware</option>
+        <option value="dinnerware">Dinnerware</option>
+        <option value="decor">Decor</option>
+      </select>
 
-    <div class="form-buttons">
-      <button type="reset" id="reset-order">Reset order</button>
-      <button type="submit" id="orderBtn" disabled>Order</button>
-    </div>
-  </form>
-</section>
+      <select id="product-sort">
+        <option value="name">Sort by name</option>
+        <option value="low">Sort by price: low to high</option>
+        <option value="high">Sort by price: high to low</option>
+      </select>
 
-<div id="discountMessage" class="hidden"></div>
+      <button id="reset-btn">Reset</button>
 
+      <section id="product-list" class="product-list"></section>
+    </main>
 
-<select id="product-filter">
-  <option value="all" selected>All categories</option>
-  <option value="drinkware">Drinkware</option>
-  <option value="dinnerware">Dinnerware</option>
-  <option value="decor">Decor</option>
-</select>
-
-
-  <select id="product-sort">
-    <option value="name">Sort by name</option>
-    <option value="low">Sort by price: low to high</option>
-    <option value="high">Sort by price: high to low</option>
-  </select>
-
-  <button id="reset-btn">Reset</button>
-
-  <section id="product-list" class="product-list"></section>
-
-</main>
-    
-  
-    <footer>
-      footerx
-    </footer>
+    <footer>footerx</footer>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
