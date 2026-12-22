@@ -84,7 +84,7 @@ test("måndagsrabatten visas INTE på en tisdag", async ({ page }) => {
 });
 
 /*---------------------------------------------
---------------------EMAIL-TEST (NEGATIVT FALL)-
+--------------------EMAIL-TEST-----------------
 ---------------------------------------------*/
 test("ogiltig e-post ger felmeddelande, giltig e-post tar bort det", async ({
   page,

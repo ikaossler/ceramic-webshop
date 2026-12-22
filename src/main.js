@@ -220,7 +220,9 @@ function printCart() {
   const totalWithShipping = finalTotal + shippingCost;
   cartTotal.textContent = `Total: ${Math.round(totalWithShipping)} kr`;
 
-  cartList.innerHTML += `<p class="discount-info">Monday discount: 10% off on the whole order</p>`;
+  if (mondayTotal < baseTotal) {
+    cartList.innerHTML += `<p class="discount-info">Monday discount: 10% off on the whole order</p>`;
+  }
 
   const invoiceRadio = document.querySelector(
     'input[name="payment"][value="invoice"]',
