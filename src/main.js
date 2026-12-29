@@ -1,4 +1,5 @@
 import "./style.scss";
+import { fetchProducts } from "./api/productService.js";
 
 let cartOpenedManually = false;
 
@@ -6,88 +7,32 @@ const cart = [];
 const cartSection = document.querySelector("#cart");
 const productContainer = document.querySelector("#product-list");
 
-const products = [
-  {
-    id: 1,
-    name: "Drip Coffee Filter Holder",
-    price: 150,
-    rating: 3,
-    category: "drinkware",
-    img: "Assets/coffedripper.jpg",
-  },
-  {
-    id: 2,
-    name: "Cup without Handle",
-    price: 150,
-    rating: 5,
-    category: "drinkware",
-    img: "Assets/cup.jpg",
-  },
-  {
-    id: 3,
-    name: "Cup with Handle",
-    price: 180,
-    rating: 3,
-    category: "drinkware",
-    img: "Assets/cupwhandle.jpg",
-  },
-  {
-    id: 4,
-    name: "Decorative Bowl",
-    price: 300,
-    rating: 2,
-    category: "decor",
-    img: "Assets/decorativebowl.jpg",
-  },
-  {
-    id: 5,
-    name: "Milk Jug",
-    price: 375,
-    rating: 2,
-    category: "drinkware",
-    img: "Assets/milkjug.jpg",
-  },
-  {
-    id: 6,
-    name: "Pasta Plate",
-    price: 150,
-    rating: 5,
-    category: "dinnerware",
-    img: "Assets/pastaplate.jpg",
-  },
-  {
-    id: 7,
-    name: "Bowl",
-    price: 350,
-    rating: 5,
-    category: "dinnerware",
-    img: "Assets/pexels-cup-of-couple-6963811.jpg",
-  },
-  {
-    id: 8,
-    name: "Plate",
-    price: 200,
-    rating: 5,
-    category: "dinnerware",
-    img: "Assets/plates.jpg",
-  },
-  {
-    id: 9,
-    name: "Plate and Bowl Set",
-    price: 500,
-    rating: 4,
-    category: "dinnerware",
-    img: "Assets/set.jpg",
-  },
-  {
-    id: 10,
-    name: "Vase",
-    price: 160,
-    rating: 3,
-    category: "decor",
-    img: "Assets/vase.jpg",
-  },
-];
+let products = [];
+// Blir true om användaren filtrerar eller sorterar, även innan produkterna laddats
+let filterOrSortUsed = false;
+
+async function loadProducts() {
+  try {
+    products = await fetchProducts(`${import.meta.env.BASE_URL}products.json`);
+  } catch (error) {
+    console.error(error);
+    showProductsError();
+    return;
+  }
+
+  if (filterOrSortUsed) {
+    filterAndSortProducts();
+  } else {
+    renderProducts(products);
+  }
+}
+
+function showProductsError() {
+  const message = document.createElement("p");
+  message.setAttribute("role", "alert");
+  message.textContent = "Kunde inte ladda produkterna. Försök igen senare.";
+  productContainer.before(message);
+}
 
 function renderProducts(list) {
   productContainer.innerHTML = "";
@@ -437,7 +382,7 @@ if (checkoutBtn) {
   });
 }
 
-renderProducts(products);
+loadProducts();
 printCart();
 
 const form = document.getElementById("order-form");
@@ -476,6 +421,7 @@ const filterSelect = document.getElementById("product-filter");
 const sortSelect = document.getElementById("product-sort");
 
 function filterAndSortProducts() {
+  filterOrSortUsed = true;
   let filtered = [...products];
 
   const category = filterSelect.value;
@@ -504,6 +450,7 @@ const resetBtn = document.getElementById("reset-btn");
 resetBtn.addEventListener("click", () => {
   filterSelect.value = "all";
   sortSelect.value = "name";
+  filterOrSortUsed = false;
   renderProducts(products);
 });
 
