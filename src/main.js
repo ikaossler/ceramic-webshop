@@ -1,5 +1,7 @@
 import "./style.scss";
 import { fetchProducts } from "./api/productService.js";
+import { applyMondayDiscount } from "./utils/discounts.js";
+import { calculateShipping } from "./utils/shipping.js";
 
 let cartOpenedManually = false;
 
@@ -213,18 +215,6 @@ function printCart() {
     return Math.round(total);
   }
 
-  function applyMondayDiscount(total) {
-    const now = new Date();
-    const day = now.getDay();
-    const hour = now.getHours();
-
-    if (day === 1 && hour < 10) {
-      return total * 0.9;
-    }
-
-    return total;
-  }
-
   function applyMaxDiscount(baseTotal, discountedTotal) {
     const minTotal = baseTotal * 0.5;
 
@@ -246,17 +236,6 @@ function printCart() {
     if (day === 1 && hour < 3) return true;
 
     return false;
-  }
-
-  function calculateShipping(totalItems, totalPrice) {
-    // Ingen frakt syns om inga varor i kundvagnen
-    if (totalItems === 0) return 0;
-
-    // Fri frakt vid order över 15 produkter
-    if (totalItems > 14) return 0;
-
-    // Annars 25 kr + 10% av totalbeloppet
-    return 25 + totalPrice * 0.1;
   }
 
   cartList.innerHTML += `<button id="checkout-btn">Checkout</button>`;

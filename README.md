@@ -4,6 +4,7 @@ En webbutik byggd i JavaScript där man kan filtrera, sortera och lägga produkt
 
 - **Del 1** byggdes i kursen JavaScript Intro.
 - **Del 2** lades till i kursen Testning: E2E-tester och kvalitetssäkring.
+- **Del 3** lades till i kursen Testning: enhetstester, integrationstester och mockning.
 
 ---
 
@@ -91,3 +92,19 @@ Jag använde AI-assistenten Claude för att förstå teorin, sätta upp Playwrig
 - AI:n antog att produkter kunde köpas utan att man först valde antal med plusknappen. Jag kontrollerade mot min egen kod och rättade testerna.
 
 **Lärdom:** AI är ett bra stöd, men allt måste kontrolleras mot den riktiga koden.
+
+---
+
+# Del 3: Enhets- och integrationstester (Inlämningsuppgift 2)
+
+## Buggen som testerna hittade
+
+**Test som misslyckades:** `tar betalt för frakt vid exakt 15 varor` i `src/utils/shipping.test.js`
+
+**Felmeddelande:**
+
+    AssertionError: expected +0 not to be +0
+
+**Orsak:** Regeln är att kunden får gratis frakt vid fler än 15 produkter, alltså från 16 och uppåt. I funktionen `calculateShipping` stod villkoret `totalItems > 14`. Det betydde att även exakt 15 produkter gav gratis frakt, fast kunden skulle betala.
+
+**Åtgärd:** Jag ändrade villkoret till `totalItems > 15`. Nu får bara 16 produkter eller fler gratis frakt, och testet är grönt.
