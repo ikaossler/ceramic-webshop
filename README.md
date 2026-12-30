@@ -97,6 +97,42 @@ Jag använde AI-assistenten Claude för att förstå teorin, sätta upp Playwrig
 
 # Del 3: Enhets- och integrationstester (Inlämningsuppgift 2)
 
+## Verktyg
+
+- **Vitest** för enhets- och integrationstester
+- **Playwright** för E2E-tester (från Del 2)
+
+## Köra testerna
+
+```
+npm install
+npm test
+```
+
+| Kommando                   | Vad det kör                                 |
+| -------------------------- | ------------------------------------------- |
+| `npm test`                 | alla tester: först Vitest, sedan Playwright |
+| `npm run test:unit`        | bara enhetstesterna (`src/utils`)           |
+| `npm run test:integration` | bara integrationstesterna (`src/api`)       |
+| `npm run test:e2e`         | bara Playwright-testerna                    |
+
+Alla tester körs också automatiskt i GitHub Actions vid varje push.
+
+## Testtabell
+
+| Testfil                                | Typ         | Vad testas                                       | Vad mockas                               |
+| -------------------------------------- | ----------- | ------------------------------------------------ | ---------------------------------------- |
+| `src/utils/shipping.test.js`           | Enhet       | Frakt för 5 varor blir 25 kr + 10 %              | Inget                                    |
+| `src/utils/shipping.test.js`           | Enhet       | Exakt 15 varor kostar frakt (gränsfall)          | Inget                                    |
+| `src/utils/shipping.test.js`           | Enhet       | 16 varor ger gratis frakt (gränsfall)            | Inget                                    |
+| `src/utils/shipping.test.js`           | Enhet       | Tom varukorg ger 0 kr i frakt (tom inmatning)    | Inget                                    |
+| `src/utils/discounts.test.js`          | Enhet       | Måndag 09:59 ger 10 % rabatt                     | Inget                                    |
+| `src/utils/discounts.test.js`          | Enhet       | Måndag 10:00 ger ingen rabatt (gränsfall)        | Inget                                    |
+| `src/api/products.integration.test.js` | Integration | Produkter hämtas och frakten räknas ut för dem   | `fetch` (`vi.fn`, `vi.stubGlobal`)       |
+| `src/api/products.integration.test.js` | Integration | Måndagsrabatt dras av på hämtade produkter       | `fetch` och klockan (`vi.useFakeTimers`) |
+| `src/api/products.integration.test.js` | Integration | Ett fel kastas när servern svarar med status 500 | `fetch`                                  |
+| `e2e/webshop.spec.ts`                  | E2E         | Sex användarflöden från Del 2                    | Klockan i måndagstestet (`page.clock`)   |
+
 ## Buggen som testerna hittade
 
 **Test som misslyckades:** `tar betalt för frakt vid exakt 15 varor` i `src/utils/shipping.test.js`
@@ -108,3 +144,17 @@ Jag använde AI-assistenten Claude för att förstå teorin, sätta upp Playwrig
 **Orsak:** Regeln är att kunden får gratis frakt vid fler än 15 produkter, alltså från 16 och uppåt. I funktionen `calculateShipping` stod villkoret `totalItems > 14`. Det betydde att även exakt 15 produkter gav gratis frakt, fast kunden skulle betala.
 
 **Åtgärd:** Jag ändrade villkoret till `totalItems > 15`. Nu får bara 16 produkter eller fler gratis frakt, och testet är grönt.
+
+## Reflektion
+
+Mockning är lämpligt när koden beror på något utanför min kontroll, till exempel en server eller klockan. I mina integrationstester mockar jag `fetch`, så att testerna inte beror på nätverket och ger samma resultat varje gång. Det gör det också möjligt att testa fel som är svåra att framkalla med en riktig server, som ett svar med status 500. Jag mockar också klockan, så att måndagsrabatten kan testas oavsett vilken dag testerna körs. Mockning är däremot inte lämpligt när man vill veta att den riktiga kopplingen faktiskt fungerar, till exempel att servern verkligen svarar i rätt format. Mockar man för mycket testar man till slut bara sina egna låtsassvar och inte den riktiga koden. Därför har jag även E2E-tester som kör hela webbshoppen på riktigt. Jag använde AI som stöd i arbetet: Claude förklarade teorin, gav mallar och föreslog flera av testerna, och Claude Code hjälpte mig att flytta produkterna till en JSON-fil, skapa `fetchProducts` och flytta ut frakt- och rabattfunktionerna till egna filer. Jag skrev in och körde testerna själv, rättade mina stavfel och såg till att jag förstod vad varje test kontrollerar. Buggen med frakten vid exakt 15 varor hittade jag genom att testa gränsfallen.
+
+## Skärmdumpar
+
+### Enhetstester (`npm run test:unit`)
+
+![Enhetstester](public/Assets/unit-tests.png)
+
+### Integrationstester (`npm run test:integration`)
+
+![Integrationstester](public/Assets/integration-tests.png)
